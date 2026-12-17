@@ -1792,3 +1792,11 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 .notfound p { max-width: 52ch; opacity: .85; }
 .notfound .eyebrow { color: var(--gold); }
 .notfound__links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+/* Stacked layout (tablets/phones): heading and text first, then the cycle, then the arrow box */
+@media (max-width: 900px) {
+  .need-split, .pcycle-body { row-gap: 0; }
+  .need-split > div:first-child, .pcycle-body > div:first-child { display: contents; }
+  .need-split > div:first-child > *, .pcycle-body > div:first-child > * { order: 1; }
+  .need-split > .vcycle, .pcycle-section .pcycle-body > .pcycle__ring { order: 2; margin: 28px 0 0; }
+  .need-split > div:first-child > .need-panels, .pcycle-body > div:first-child > .pcycle__panels { order: 3; margin-top: 28px; }
+}
