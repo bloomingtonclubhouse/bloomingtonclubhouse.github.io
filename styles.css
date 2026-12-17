@@ -1800,11 +1800,15 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
   .need-split > .vcycle, .pcycle-section .pcycle-body > .pcycle__ring { order: 2; margin: 28px 0 0; }
   .need-split > div:first-child > .need-panels, .pcycle-body > div:first-child > .pcycle__panels { order: 3; margin-top: 28px; }
 }
-/* Bridge on narrow screens: caption in its own band at the top, drawing always starts below it (no overlap) */
+/* Bridge on narrow screens: caption sits above the drawing and scrolls away normally (no overlap, not pinned) */
 @media (max-width: 900px) {
-  .pbridge { --cap: 116px; }
-  .pcap { top: var(--header-h); height: var(--cap); padding: 0; justify-content: center; background: var(--cream); z-index: 2; }
-  .pcap__1 { font-size: clamp(1.55rem, 6.6vw, 2.1rem); }
-  .pcap__2 { font-size: clamp(1.25rem, 5.2vw, 1.7rem); margin-top: 6px !important; }
-  .pbridge .plant { top: calc(var(--header-h) + var(--cap) + 8px); height: calc(100vh - var(--header-h) - var(--cap) - 24px); height: calc(100svh - var(--header-h) - var(--cap) - 24px); min-height: 260px; }
+  .pbridge { height: auto; }
+  .pbridge__grid { height: auto; grid-template-rows: auto 150vh; row-gap: 0; }
+  .pbridge__grid > div:first-child { grid-area: 1 / 1; }
+  .pbridge__grid > .pbridge__col { grid-area: 2 / 1; }
+  .pcap-col { height: auto; }
+  .pcap { position: static; height: auto; padding: 8px 0 12px; }
+  .pcap__1 { font-size: clamp(1.7rem, 7vw, 2.2rem); opacity: 1; transform: none; }
+  .pcap__2 { font-size: clamp(1.35rem, 5.6vw, 1.8rem); margin-top: 6px !important; opacity: 1; transform: none; }
+  .pbridge .plant { top: calc(var(--header-h) + 12px); height: calc(100vh - var(--header-h) - 32px); height: calc(100svh - var(--header-h) - 32px); min-height: 300px; }
 }
