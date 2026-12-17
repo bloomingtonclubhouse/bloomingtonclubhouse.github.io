@@ -159,7 +159,7 @@ p  { margin: 0 0 1em; }
 .brand__name { font-family: var(--serif); font-size: 1.45rem; }
 .brand__name small { display: block; font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: .7; margin-top: 4px; }
 .nav { display: flex; align-items: center; gap: 28px; }
-.nav__link { position: relative; text-decoration: none; font-weight: 700; font-size: 0.95rem; padding: 6px 0; }
+.nav__link { position: relative; text-decoration: none; font-weight: 700; font-size: 0.95rem; padding: 6px 0; white-space: nowrap; }
 .nav__link span { display: block; overflow: hidden; height: 1.4em; }
 /* rolling text on hover */
 .nav__link span i { display: block; font-style: normal; transition: transform .45s var(--ease); }
@@ -169,14 +169,14 @@ p  { margin: 0 0 1em; }
   content: ""; position: absolute; left: 50%; bottom: -4px; width: 6px; height: 6px;
   border-radius: 50%; background: var(--gold); transform: translateX(-50%);
 }
-.nav .btn { padding: 12px 22px; }
+.nav .btn { padding: 12px 22px; white-space: nowrap; }
 .nav-toggle { display: none; width: 46px; height: 46px; border: 0; background: none; cursor: pointer; padding: 11px; position: relative; z-index: 2; }
 .nav-toggle span { display: block; height: 2px; background: currentColor; margin: 5px 0; border-radius: 2px; transition: transform .4s var(--ease), opacity .3s; }
 .nav-open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
 .nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-@media (max-width: 980px) {
+@media (max-width: 1120px) {
   .nav-toggle { display: block; }
   .nav {
     position: fixed; inset: 0; z-index: 1;
@@ -184,9 +184,10 @@ p  { margin: 0 0 1em; }
     padding: 0 var(--gutter);
     background: var(--wine);
     clip-path: circle(0 at calc(100% - 46px) 39px);
-    transition: clip-path .7s var(--ease);
+    visibility: hidden;
+    transition: clip-path .7s var(--ease), visibility 0s .7s;
   }
-  .nav-open .nav { clip-path: circle(150% at calc(100% - 46px) 39px); }
+  .nav-open .nav { clip-path: circle(150% at calc(100% - 46px) 39px); visibility: visible; transition: clip-path .7s var(--ease), visibility 0s 0s; }
   .nav__link { font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 8vw, 2.8rem); opacity: 0; transform: translateY(30px); transition: opacity .5s, transform .6s var(--ease); }
   .nav-open .nav__link { opacity: 1; transform: none; }
   .nav-open .nav__link:nth-child(2) { transition-delay: .05s; }
@@ -194,7 +195,7 @@ p  { margin: 0 0 1em; }
   .nav-open .nav__link:nth-child(4) { transition-delay: .15s; }
   .nav-open .nav__link:nth-child(5) { transition-delay: .2s; }
   .nav-open .nav__link:nth-child(6) { transition-delay: .25s; }
-  .nav__link[aria-current="page"]::after { left: -18px; top: 50%; bottom: auto; transform: translateY(-50%); }
+  .nav__link[aria-current="page"]::after { left: -13px; top: 50%; bottom: auto; transform: translateY(-50%); }
   .nav .btn { margin-top: 24px; }
   body.nav-open { overflow: hidden; }
 }
@@ -528,7 +529,7 @@ p  { margin: 0 0 1em; }
 
 /* ---------- Donate widget ---------- */
 .donate-split { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(36px, 6vw, 80px); align-items: start; }
-@media (max-width: 920px) { .donate-split { grid-template-columns: 1fr; } }
+@media (max-width: 920px) { .donate-split { grid-template-columns: minmax(0, 1fr); } }
 .toggle { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: var(--cream); border-radius: 999px; padding: 5px; margin-bottom: 24px; }
 .toggle__pill { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 999px; background: var(--wine); transition: transform .5s var(--ease); }
 .toggle[data-value="monthly"] .toggle__pill { transform: translateX(100%); }
@@ -1435,7 +1436,7 @@ body:not([data-page="home"]) .site-header.is-solid { background: var(--wine); }
 .ginfo__links a svg { width: 15px; height: 15px; transition: transform .3s var(--ease); }
 .ginfo__links a:hover svg { transform: translateX(4px); }
 @media (max-width: 900px) {
-  .ginfo { grid-template-columns: 1fr; }
+  .ginfo { grid-template-columns: minmax(0, 1fr); }
   .ginfo__aside { position: static; }
 }
 @media (max-width: 600px) { .ginfo__row { grid-template-columns: 1fr; } }
@@ -1775,3 +1776,19 @@ form[data-connect] .branch { padding-top: 22px; margin-top: 14px; }
 .goal-path li:last-child { padding-bottom: 0; }
 .goal-path li:last-child::before { background: var(--gold); color: var(--wine); }
 .goal-path strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.25rem; color: var(--wine); margin-bottom: 2px; }
+
+/* ---------- Fixes (Dec 2026 bug sweep) ---------- */
+/* Long email addresses can break onto a new line instead of pushing text off small phones */
+a[href^="mailto:"] { overflow-wrap: anywhere; }
+/* Closed accordion answers: hide their links from keyboard users until opened */
+.acc-panel > div { visibility: hidden; transition: visibility 0s .6s; }
+.acc-item.is-open .acc-panel > div { visibility: visible; transition-delay: 0s; }
+/* Wide tables on phones: a hint that they scroll sideways */
+.scroll-hint { display: none; margin: 0 0 10px; font-size: .9rem; font-weight: 700; color: var(--ink-soft); }
+@media (max-width: 700px) { .scroll-hint { display: block; } }
+/* Branded "page not found" */
+.notfound { min-height: 70vh; display: grid; align-items: center; padding: calc(var(--header-h) + 60px) 0 80px; background: var(--wine); color: var(--cream); }
+.notfound h1 { color: var(--cream); margin: 10px 0 18px; }
+.notfound p { max-width: 52ch; opacity: .85; }
+.notfound .eyebrow { color: var(--gold); }
+.notfound__links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#610824">
+  <meta name="robots" content="noindex">
+  <title>Page not found · Bloomington Clubhouse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    // Send common near-misses (/Donate.html, /about/, /contact) to the right page
+    (function () {
+      var pages = ['about', 'programs', 'membership', 'partnerships', 'get-involved', 'donate'];
+      var alias = { contact: 'get-involved.html#connect', volunteer: 'get-involved.html', 'get-involved': 'get-involved.html', give: 'donate.html', home: '', index: '' };
+      var slug = location.pathname.toLowerCase().replace(/^\/+|\/+$/g, '').replace(/\.html?$/, '');
+      var dest = null;
+      if (pages.indexOf(slug) > -1) dest = slug + '.html';
+      else if (alias.hasOwnProperty(slug)) dest = alias[slug];
+      if (dest !== null && ('/' + dest) !== location.pathname) location.replace('/' + dest + (dest.indexOf('#') > -1 ? '' : location.search + location.hash));
+    })();
+  </script>
+  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!document.querySelector('.site-header'))document.documentElement.classList.remove('js')},4000)</script>
+  <script src="/main.js" defer></script>
+</head>
+<body data-page="404">
+<main id="main">
+  <section class="notfound">
+    <div class="wrap">
+      <p class="eyebrow">Page not found</p>
+      <h1>We couldn’t find <span class="scribble">that page.</span></h1>
+      <p>The link may be mistyped or the page may have moved. Everything about Bloomington Clubhouse is just a click away from here.</p>
+      <div class="notfound__links">
+        <a class="btn btn--gold" href="/">Back to home</a>
+        <a class="btn btn--ghost" href="/get-involved.html#connect">Get in touch</a>
+        <a class="btn btn--ghost" href="/donate.html">Donate</a>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

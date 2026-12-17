@@ -509,7 +509,8 @@
      pre-picked with ?path=startup (member, startup, provider, employer, donor,
      board, other) or by a link/button with data-path="…". */
   const setPath = (form, key) => {
-    const r = form.querySelector(`input[data-path="${key}"]`);
+    // Match by value instead of building a selector, so an odd ?path= in a link can't break the page
+    const r = [...form.querySelectorAll('input[data-path]')].find(i => i.dataset.path === key);
     if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
   };
   $$('form[data-connect]').forEach(form => {
