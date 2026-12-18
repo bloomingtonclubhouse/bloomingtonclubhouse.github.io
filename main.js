@@ -524,6 +524,13 @@
         b.disabled = !on;  // hidden questions are neither required nor submitted
       });
       if (end) { end.hidden = !key; $$('input, textarea, select', end).forEach(i => i.disabled = !key); }
+      // Some shared fields become required for certain paths (e.g. Organization for service providers)
+      $$('[data-required-for]', form).forEach(i => {
+        const req = !!key && i.dataset.requiredFor.split(',').includes(key);
+        i.required = req;
+        const opt = form.querySelector(`label[for="${i.id}"] .field-opt`);
+        if (opt) opt.hidden = req;
+      });
       $$('.path-opt', form).forEach(l => l.classList.toggle('is-on', !!l.querySelector('input:checked')));
     };
     form.addEventListener('change', e => { if (e.target.matches('input[data-path]')) update(); });
@@ -565,7 +572,7 @@
       'I’m reaching out because': 1315733569,
       'Who is this for': 678144626, 'Interests': 1555471561, 'Message (membership)': 881357443,
       'Help with': 418531081, 'Anything else to help with': 953489187, 'Can make bi-weekly meeting': 1028805808,
-      'Role and agency': 53295637, 'Referring someone': 186382991, 'Message (provider)': 394849273,
+      'Role': 53295637, 'Referring someone': 186382991, 'Message (provider)': 394849273,
       'Partnership interest': 1083968312, 'Message (employer)': 478053457,
       'Giving interest': 1196977876, 'Message (donor)': 1973407468,
       'Board experience': 1897743161, 'Why interested (board)': 760911473,
