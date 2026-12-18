@@ -1812,3 +1812,10 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
   .pcap__2 { font-size: clamp(1.35rem, 5.6vw, 1.8rem); margin-top: 6px !important; opacity: 1; transform: none; }
   .pbridge .plant { top: calc(var(--header-h) + 12px); height: calc(100vh - var(--header-h) - 32px); height: calc(100svh - var(--header-h) - 32px); min-height: 300px; }
 }
+
+/* Form sent: hide the questions and show a big, clear confirmation in their place */
+form.is-sent > *:not(.form-success) { display: none !important; }
+form.is-sent .form-success { margin-top: 0; padding: 34px 28px; text-align: center; background: var(--cream); border: 2px solid rgba(156,206,214,.9); }
+.form-success h3 { margin: 6px 0 8px; color: var(--wine); }
+.form-success p { margin: 0 auto 18px; max-width: 42ch; color: var(--ink-soft); }
+.form-success__icon { display: inline-grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--wine); color: var(--cream); font-size: 1.6rem; font-weight: 800; }

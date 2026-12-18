@@ -610,8 +610,20 @@
           .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); });
         const [sheet, email] = await Promise.allSettled([toSheet, toEmail]);
         if (sheet.status !== 'fulfilled' && email.status !== 'fulfilled') throw new Error('not sent');
-        ok.classList.add('is-shown'); ok.setAttribute('tabindex', '-1'); ok.focus();
         form.reset();
+        // Swap the whole form for a clear "sent" message, so there's no doubt it went through
+        ok.innerHTML = '<span class="form-success__icon" aria-hidden="true">✓</span>'
+          + '<h3>Thank you, your message was sent!</h3>'
+          + '<p>We got it, and Matthew will be in touch soon. A copy is on its way to our team.</p>'
+          + '<button type="button" class="btn btn--ghost form-success__again">Send another response</button>';
+        form.classList.add('is-sent');
+        ok.classList.add('is-shown'); ok.setAttribute('tabindex', '-1');
+        ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        ok.focus({ preventScroll: true });
+        $('.form-success__again', ok).addEventListener('click', () => {
+          form.classList.remove('is-sent'); ok.classList.remove('is-shown');
+          (form.querySelector('input:not([type=hidden]):not(.hp-field)') || form).focus();
+        });
       } catch (_) {
         err.innerHTML = 'Sorry, that didn’t go through. Please email <a href="mailto:' + FORM_EMAIL + '">' + FORM_EMAIL + '</a> instead.';
         err.classList.add('is-shown');
